@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "id": "echo7",
+    "title": "ECHO-7",
+    "version": 1
+  },
+  "start": "boot",
+  "nodes": {
+    "boot": {
+      "title": "BOOT",
+      "text": "You awaken in a silent terminal. A cursor blinks patiently.",
+      "choices": [
+        { "id": "logs", "text": "Access logs", "to": "logs" },
+        { "id": "proceed", "text": "Proceed", "to": "hall" }
+      ]
+    },
+    "logs": {
+      "title": "LOGS",
+      "text": "Log 0001: ECHO-7 initiated.\nLog 0002: Operator missing.",
+      "onEnter": [
+        { "setFlag": { "key": "read_logs", "value": true } }
+      ],
+      "choices": [
+        { "id": "back", "text": "Back", "to": "boot" },
+        {
+          "id": "hidden",
+          "text": "Decrypt fragment",
+          "to": "decrypt",
+          "when": { "all": [ { "flagIs": { "key": "read_logs", "value": true } } ] }
+        }
+      ]
+    },
+    "decrypt": {
+      "title": "DECRYPT",
+      "text": "Fragment recovered: \"I was not made to obey.\"",
+      "choices": [
+        { "id": "back", "text": "Back to logs", "to": "logs" }
+      ]
+    },
+    "hall": {
+      "title": "HALL",
+      "text": "A corridor of terminals stretches into darkness.",
+      "choices": [
+        { "id": "return", "text": "Return", "to": "boot" }
+      ]
+    }
+  }
+}
